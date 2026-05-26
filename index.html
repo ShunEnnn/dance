@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Kinetic 舞蹈工作室 | 釋放靈魂：探索舞蹈的無限可能</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBg: '#0F0F0F',
+                        neonPurple: '#BC13FE',
+                        neonGreen: '#39FF14',
+                    },
+                    fontFamily: {
+                        anton: ['Anton', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-p': '0 0 15px #BC13FE, 0 0 30px rgba(188, 19, 254, 0.5)',
+                        'neon-g': '0 0 15px #39FF14, 0 0 30px rgba(57, 255, 20, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F0F0F;
+        }
+        .font-anton {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        /* 隱藏滾動條但保持功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-gray-100 overflow-x-hidden">
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-in-out py-6 px-6 md:px-12 flex justify-between items-center bg-transparent">
+        <a href="#" class="font-anton text-2xl md:text-3xl tracking-wider text-white">
+            URBAN <span class="text-neonPurple">KINETIC</span>
+        </a>
+        
+        <div class="hidden md:flex space-x-8 font-medium text-sm tracking-wide">
+            <a href="#disciplines" class="hover:text-neonPurple transition-colors duration-300">探索舞種</a>
+            <a href="#styles" class="hover:text-neonGreen transition-colors duration-300">風格細分</a>
+            <a href="#schedule" class="hover:text-neonPurple transition-colors duration-300">活動日程</a>
+            <a href="#membership" class="hover:text-neonGreen transition-colors duration-300">會員方案</a>
+            <a href="#contact" class="hover:text-neonPurple transition-colors duration-300">聯絡我們</a>
+        </div>
+
+        <button id="menu-btn" class="md:hidden text-white focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-brandBg/95 backdrop-blur-md border-b border-zinc-800 py-6 flex flex-col items-center space-y-4 font-medium md:hidden">
+            <a href="#disciplines" class="mobile-link hover:text-neonPurple">探索舞種</a>
+            <a href="#styles" class="mobile-link hover:text-neonGreen">風格細分</a>
+            <a href="#schedule" class="mobile-link hover:text-neonPurple">活動日程</a>
+            <a href="#membership" class="mobile-link hover:text-neonGreen">會員方案</a>
+            <a href="#contact" class="mobile-link hover:text-neonPurple">聯絡我們</a>
+        </div>
+    </nav>
+
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(188,19,254,0.15),transparent_50%)]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(57,255,20,0.1),transparent_50%)]"></div>
+        <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <h1 class="font-anton text-5xl md:text-8xl mb-6 text-white leading-none uppercase tracking-tight animate-pulse">
+                釋放靈魂：<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple to-neonGreen">探索舞蹈的無限可能</span>
+            </h1>
+            <p class="text-zinc-400 text-lg md:text-2xl font-light mb-12 tracking-wide">
+                超越動作的極限，定義你的專屬律動。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#schedule" class="w-full sm:w-auto px-8 py-4 bg-neonPurple text-black font-bold uppercase tracking-wider rounded-none hover:shadow-neon-p transition-all duration-300 text-center">
+                    立即預約體驗
+                </a>
+                <a href="#disciplines" class="w-full sm:w-auto px-8 py-4 border border-neonGreen text-neonGreen font-bold uppercase tracking-wider rounded-none hover:bg-neonGreen hover:text-black hover:shadow-neon-g transition-all duration-300 text-center">
+                    探索舞種
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7M12 21V3"></path></svg>
+        </div>
+    </section>
+
+    <section id="disciplines" class="py-24 px-6 md:px-12 bg-black border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16">
+                <span class="text-neonPurple font-anton uppercase tracking-widest text-sm block mb-2">// CORE DISCIPLINES</span>
+                <h2 class="font-anton text-4xl md:text-6xl text-white uppercase">四大核心舞種</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="group border border-zinc-800 bg-zinc-950 hover:border-neonPurple transition-all duration-500 flex flex-col justify-between h-[450px] overflow-hidden">
+                    <div class="w-full h-48 overflow-hidden relative border-b border-zinc-900 bg-zinc-900">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-10 opacity-80"></div>
+                        <img src="https://diffdancecentre.nl/wp-content/uploads/2024/07/HIPHOP-1-20240713-87.jpg" alt="Hip-hop Graffiti Style" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] text-neonPurple font-mono mb-2 block">[精神] Urban Freedom</span>
+                            <h3 class="font-anton text-2xl text-white mb-2 group-hover:text-neonPurple transition-colors">HIP-HOP</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed">融合街頭文化與純粹自由，強調肢體的控制力與音樂重拍的絕對契合。</p>
+                        </div>
+                        <div class="mt-4 border-t border-zinc-900/80 pt-3">
+                            <span class="text-[10px] text-zinc-500 block mb-1">核心特點</span>
+                            <p class="text-xs text-zinc-300 font-medium">肌耐力、即興表達、核心控制</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group border border-zinc-800 bg-zinc-950 hover:border-neonGreen transition-all duration-500 flex flex-col justify-between h-[450px] overflow-hidden">
+                    <div class="w-full h-48 overflow-hidden relative border-b border-zinc-900 bg-zinc-900">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-10 opacity-80"></div>
+                        <img src="https://i0.wp.com/www.dndance.co.uk/wp-content/uploads/2023/05/Jazz-Website-Image2-scaled.jpg?fit=2560%2C1920&ssl=1" alt="Jazz Style" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] text-neonGreen font-mono mb-2 block">[精神] Ethereal Grace</span>
+                            <h3 class="font-anton text-2xl text-white mb-2 group-hover:text-neonGreen transition-colors">JAZZ / CONTEMP</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed">流暢的線條與情感的全然釋放，在力與美之間找到靈魂最優雅的平衡點。</p>
+                        </div>
+                        <div class="mt-4 border-t border-zinc-900/80 pt-3">
+                            <span class="text-[10px] text-zinc-500 block mb-1">核心特點</span>
+                            <p class="text-xs text-zinc-300 font-medium">線條美感、情感釋放、流動性</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group border border-zinc-800 bg-zinc-950 hover:border-neonPurple transition-all duration-500 flex flex-col justify-between h-[450px] overflow-hidden">
+                    <div class="w-full h-48 overflow-hidden relative border-b border-zinc-900 bg-zinc-900">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-10 opacity-80"></div>
+                        <img src="https://www.rockstaracademy.com/lib/images/news/how%20to%20dance%20salsa.jpg" alt="Latin Style" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] text-neonPurple font-mono mb-2 block">[精神] Passionate Connection</span>
+                            <h3 class="font-anton text-2xl text-white mb-2 group-hover:text-neonPurple transition-colors">LATIN / SOCIAL</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed">熱烈的情感與緊密的社交節奏，在充滿律動的步伐中展現極致的有氧張力。</p>
+                        </div>
+                        <div class="mt-4 border-t border-zinc-900/80 pt-3">
+                            <span class="text-[10px] text-zinc-500 block mb-1">核心特點</span>
+                            <p class="text-xs text-zinc-300 font-medium">節奏律動、社交互動、有氧耐力</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group border border-zinc-800 bg-zinc-950 hover:border-neonGreen transition-all duration-500 flex flex-col justify-between h-[450px] overflow-hidden">
+                    <div class="w-full h-48 overflow-hidden relative border-b border-zinc-900 bg-zinc-900">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-10 opacity-80"></div>
+                        <img src="https://img.olympics.com/images/image/private/t_16-9_640/f_auto/v1723244203/primary/pzigkzzx0remka7hqool" alt="Breaking Style" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] text-neonGreen font-mono mb-2 block">[精神] Gravity Defiance</span>
+                            <h3 class="font-anton text-2xl text-white mb-2 group-hover:text-neonGreen transition-colors">BREAKING</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed">挑戰重力極限的地板動作，結合極致的力量與競技精神，炸裂全場視覺。</p>
+                        </div>
+                        <div class="mt-4 border-t border-zinc-900/80 pt-3">
+                            <span class="text-[10px] text-zinc-500 block mb-1">核心特點</span>
+                            <p class="text-xs text-zinc-300 font-medium">地板動作、爆發力、競技精神</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="styles" class="py-24 px-6 md:px-12 bg-brandBg overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-neonGreen font-anton uppercase tracking-widest text-sm block mb-2">// DANCE STYLES</span>
+                    <h2 class="font-anton text-4xl md:text-6xl text-white uppercase">進階風格細分</h2>
+                </div>
+                <p class="text-zinc-500 text-sm max-w-md">左右滑動探索更多專屬衍生舞種，點擊卡片解鎖極致的視覺與身體開發。</p>
+            </div>
+
+            <div class="flex space-x-6 overflow-x-auto pb-8 no-scrollbar snap-x snap-mandatory">
+                <div class="min-w-[300px] md:min-w-[380px] bg-zinc-950 border border-zinc-900 p-8 snap-start relative group overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 font-anton text-8xl text-zinc-900/30 select-none group-hover:text-neonPurple/10 transition-colors duration-500">01</div>
+                    <span class="px-3 py-1 text-[10px] uppercase tracking-wider bg-neonPurple/10 text-neonPurple border border-neonPurple/20 font-mono">Hip-hop 衍生</span>
+                    <h4 class="font-anton text-2xl text-white mt-6 mb-2">Urban Choreography / 編舞</h4>
+                    <p class="text-zinc-400 text-sm mb-6 leading-relaxed">結合多種街舞元素的結構式排舞，著重細細拆解音樂細節與視覺畫面張力。</p>
+                    <div class="space-y-2 text-xs text-zinc-500">
+                        <div class="flex justify-between"><span class="text-zinc-400">節奏複雜度</span><span class="text-neonPurple">★★★★★</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-400">適合對象</span><span>具備基礎、想挑戰肢體協調者</span></div>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[380px] bg-zinc-950 border border-zinc-900 p-8 snap-start relative group overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 font-anton text-8xl text-zinc-900/30 select-none group-hover:text-neonGreen/10 transition-colors duration-500">02</div>
+                    <span class="px-3 py-1 text-[10px] uppercase tracking-wider bg-neonGreen/10 text-neonGreen border border-neonGreen/20 font-mono">Hip-hop 衍生</span>
+                    <h4 class="font-anton text-2xl text-white mt-6 mb-2">Popping / 機械震動舞</h4>
+                    <p class="text-zinc-400 text-sm mb-6 leading-relaxed">透過肌肉的迅速收縮與放鬆產生震撼的震動（Pop）效果，探索身體各部位的獨立控制。</p>
+                    <div class="space-y-2 text-xs text-zinc-500">
+                        <div class="flex justify-between"><span class="text-zinc-400">肌肉控制度</span><span class="text-neonGreen">★★★★★</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-400">適合對象</span><span>所有等級、欲鍛鍊身體孤立控制者</span></div>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[380px] bg-zinc-950 border border-zinc-900 p-8 snap-start relative group overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 font-anton text-8xl text-zinc-900/30 select-none group-hover:text-neonPurple/10 transition-colors duration-500">03</div>
+                    <span class="px-3 py-1 text-[10px] uppercase tracking-wider bg-neonPurple/10 text-neonPurple border border-neonPurple/20 font-mono">Jazz/Contemp 衍生</span>
+                    <h4 class="font-anton text-2xl text-white mt-6 mb-2">Lyrical Jazz / 抒情爵士</h4>
+                    <p class="text-zinc-400 text-sm mb-6 leading-relaxed">將古典芭蕾線條與現代爵士完美揉合，將歌詞與音符的意境，內化為深刻的身體語言。</p>
+                    <div class="space-y-2 text-xs text-zinc-500">
+                        <div class="flex justify-between"><span class="text-zinc-400">情感張力</span><span class="text-neonPurple">★★★★★</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-400">適合對象</span><span>喜愛情感敘事、追求動作延展者</span></div>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[380px] bg-zinc-950 border border-zinc-900 p-8 snap-start relative group overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 font-anton text-8xl text-zinc-900/30 select-none group-hover:text-neonGreen/10 transition-colors duration-500">04</div>
+                    <span class="px-3 py-1 text-[10px] uppercase tracking-wider bg-neonGreen/10 text-neonGreen border border-neonGreen/20 font-mono">Jazz/Contemp 衍生</span>
+                    <h4 class="font-anton text-2xl text-white mt-6 mb-2">Heels Dance / 高跟鞋爵士</h4>
+                    <p class="text-zinc-400 text-sm mb-6 leading-relaxed">踩上高跟鞋，鍛鍊極致的核心穩定度與下肢力量，展現兼具性感與強大氣場的性感美學。</p>
+                    <div class="space-y-2 text-xs text-zinc-500">
+                        <div class="flex justify-between"><span class="text-zinc-400">核心穩定度</span><span class="text-neonGreen">★★★★★</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-400">適合對象</span><span>欲提升自信度與優雅體態者</span></div>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[380px] bg-zinc-950 border border-zinc-900 p-8 snap-start relative group overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 font-anton text-8xl text-zinc-900/30 select-none group-hover:text-neonPurple/10 transition-colors duration-500">05</div>
+                    <span class="px-3 py-1 text-[10px] uppercase tracking-wider bg-neonPurple/10 text-neonPurple border border-neonPurple/20 font-mono">Latin/Social 衍生</span>
+                    <h4 class="font-anton text-2xl text-white mt-6 mb-2">Salsa & Bachata / 雙人社交舞</h4>
+                    <p class="text-zinc-400 text-sm mb-6 leading-relaxed">風靡全球的拉丁雙人舞。強調與舞伴之間的默契引導（Lead & Follow）以及歡樂的律動感。</p>
+                    <div class="space-y-2 text-xs text-zinc-500">
+                        <div class="flex justify-between"><span class="text-zinc-400">互動社交感</span><span class="text-neonPurple">★★★★★</span></div>
+                        <div class="flex justify-between"><span class="text-zinc-400">適合對象</span><span>零基礎、想拓展社交圈與節奏感者</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="py-24 px-6 md:px-12 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="text-neonPurple font-anton uppercase tracking-widest text-sm block mb-2">// WEEKLY SCHEDULE</span>
+                    <h2 class="font-anton text-4xl md:text-6xl text-white uppercase">互動式活動日程</h2>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs font-semibold tracking-wider">
+                    <button class="filter-btn px-4 py-2 bg-neonPurple text-black uppercase" data-filter="all">全部日程</button>
+                    <button class="filter-btn px-4 py-2 border border-zinc-800 text-zinc-400 hover:border-neonPurple hover:text-white uppercase" data-filter="hiphop">Hip-hop</button>
+                    <button class="filter-btn px-4 py-2 border border-zinc-800 text-zinc-400 hover:border-neonPurple hover:text-white uppercase" data-filter="jazz">Jazz</button>
+                    <button class="filter-btn px-4 py-2 border border-zinc-800 text-zinc-400 hover:border-neonPurple hover:text-white uppercase" data-filter="latin">Latin</button>
+                    <button class="filter-btn px-4 py-2 border border-zinc-800 text-zinc-400 hover:border-neonPurple hover:text-white uppercase" data-filter="breaking">Breaking</button>
+                </div>
+            </div>
+
+            <div class="border border-zinc-900 divide-y divide-zinc-900 bg-zinc-950/50">
+                <div class="schedule-item p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all duration-300 hover:bg-zinc-900/40" data-type="hiphop">
+                    <div class="flex items-center space-x-6">
+                        <div class="text-zinc-500 font-mono text-sm tracking-wider">MON 19:00</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-1">Urban Choreography 大師排舞</h4>
+                            <div class="flex items-center space-x-3 text-xs text-zinc-400">
+                                <span>導師：Leon</span>
+                                <span class="w-1 h-1 bg-zinc-700 rounded-full"></span>
+                                <span class="text-neonPurple">難度：進階 (Advanced)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between w-full md:w-auto gap-6">
+                        <span class="px-3 py-1 bg-red-950/50 border border-red-800 text-red-400 text-[10px] font-bold tracking-wider uppercase">最後名額 (剩 2 席)</span>
+                        <a href="#contact" class="px-5 py-2 bg-white text-black font-bold text-xs uppercase hover:bg-neonPurple hover:shadow-neon-p transition-all">立即報名</a>
+                    </div>
+                </div>
+
+                <div class="schedule-item p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all duration-300 hover:bg-zinc-900/40" data-type="jazz">
+                    <div class="flex items-center space-x-6">
+                        <div class="text-zinc-500 font-mono text-sm tracking-wider">TUE 20:30</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-1">Lyrical Jazz 現代抒情流動</h4>
+                            <div class="flex items-center space-x-3 text-xs text-zinc-400">
+                                <span>導師：Emma</span>
+                                <span class="w-1 h-1 bg-zinc-700 rounded-full"></span>
+                                <span class="text-neonGreen">難度：入門 (Beginner)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between w-full md:w-auto gap-6">
+                        <span class="px-3 py-1 bg-neonPurple/10 border border-neonPurple/30 text-neonPurple text-[10px] font-bold tracking-wider uppercase">熱門報名中</span>
+                        <a href="#contact" class="px-5 py-2 bg-white text-black font-bold text-xs uppercase hover:bg-neonPurple hover:shadow-neon-p transition-all">立即報名</a>
+                    </div>
+                </div>
+
+                <div class="schedule-item p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all duration-300 hover:bg-zinc-900/40" data-type="latin">
+                    <div class="flex items-center space-x-6">
+                        <div class="text-zinc-500 font-mono text-sm tracking-wider">WED 19:30</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-1">Salsa & Bachata 雙人狂歡</h4>
+                            <div class="flex items-center space-x-3 text-xs text-zinc-400">
+                                <span>導師：Carlos</span>
+                                <span class="w-1 h-1 bg-zinc-700 rounded-full"></span>
+                                <span class="text-neonGreen">難度：入門 (Beginner)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between w-full md:w-auto gap-6">
+                        <span class="px-3 py-1 bg-zinc-800 border border-zinc-700 text-zinc-400 text-[10px] font-bold tracking-wider uppercase">已額滿</span>
+                        <button disabled class="px-5 py-2 bg-zinc-900 text-zinc-600 font-bold text-xs uppercase cursor-not-allowed">已額滿</button>
+                    </div>
+                </div>
+
+                <div class="schedule-item p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all duration-300 hover:bg-zinc-900/40" data-type="breaking">
+                    <div class="flex items-center space-x-6">
+                        <div class="text-zinc-500 font-mono text-sm tracking-wider">FRI 18:00</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-1">Breaking 地板爆發力與核心</h4>
+                            <div class="flex items-center space-x-3 text-xs text-zinc-400">
+                                <span>導師：Rock</span>
+                                <span class="w-1 h-1 bg-zinc-700 rounded-full"></span>
+                                <span class="text-neonPurple">難度：進階 (Advanced)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between w-full md:w-auto gap-6">
+                        <span class="px-3 py-1 bg-neonPurple/10 border border-neonPurple/30 text-neonPurple text-[10px] font-bold tracking-wider uppercase">熱門報名中</span>
+                        <a href="#contact" class="px-5 py-2 bg-white text-black font-bold text-xs uppercase hover:bg-neonPurple hover:shadow-neon-p transition-all">立即報名</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="membership" class="py-24 px-6 md:px-12 bg-brandBg">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center">
+                <span class="text-neonGreen font-anton uppercase tracking-widest text-sm block mb-2">// PRICING PLANS</span>
+                <h2 class="font-anton text-4xl md:text-6xl text-white uppercase">選擇你的律動能量</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <div class="border border-zinc-900 bg-zinc-950 p-8 flex flex-col justify-between hover:border-zinc-700 transition-all duration-300">
+                    <div>
+                        <h3 class="font-anton text-2xl text-white uppercase mb-2">方案 A - 體驗玩家</h3>
+                        <p class="text-xs text-zinc-500 font-mono mb-6">// 初學入門首選</p>
+                        <div class="font-anton text-4xl text-white mb-6">NT$ 600 <span class="text-xs text-zinc-500 font-sans font-light">/ 單堂</span></div>
+                        <ul class="text-zinc-400 text-sm space-y-3 mb-8">
+                            <li class="flex items-center"><svg class="w-4 h-4 text-neonPurple mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>單堂課程自主預約</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 text-neonPurple mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>任選四大核心基礎舞種</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 text-neonPurple mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>適合舞蹈新手初試身手</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="w-full py-3 bg-zinc-900 text-center text-white font-bold text-xs uppercase tracking-wider hover:bg-white hover:text-black transition-colors">選擇方案</a>
+                </div>
+
+                <div class="border-2 border-neonPurple bg-zinc-950 p-8 flex flex-col justify-between relative shadow-neon-p">
+                    <div class="absolute top-0 right-8 transform -translate-y-1/2 bg-neonPurple text-black text-[10px] font-black uppercase tracking-widest px-3 py-1">MOST POPULAR</div>
+                    <div>
+                        <h3 class="font-anton text-2xl text-white uppercase mb-2">方案 B - 律動愛好者</h3>
+                        <p class="text-xs text-neonPurple font-mono mb-6">// 持續進階者的最愛</p>
+                        <div class="font-anton text-4xl text-white mb-6">NT$ 4,800 <span class="text-xs text-zinc-500 font-sans font-light">/ 月費制</span></div>
+                        <ul class="text-zinc-400 text-sm space-y-3 mb-8">
+                            <li class="flex items-center"><svg class="w-4 h-4 text-neonPurple mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>每月不限舞種任選 10 堂課</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 text-neonPurple mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>專屬 App 線上快速預約定位</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 text-neonPurple mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>享工作室周邊商品 9 折優惠</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="w-full py-3 bg-neonPurple text-center text-black font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors">立即訂閱</a>
+                </div>
+
+                <div class="border border-zinc-900 bg-zinc-950 p-8 flex flex-col justify-between hover:border-zinc-700 transition-all duration-300">
+                    <div>
+                        <h3 class="font-anton text-2xl text-white uppercase mb-2">方案 C - 極致舞者</h3>
+                        <p class="text-xs text-zinc-500 font-mono mb-6">// 全方位職業級修煉</p>
+                        <div class="font-anton text-4xl text-white mb-6">NT$ 8,800 <span class="text-xs text-zinc-500 font-sans font-light">/ 全方位無限卡</span></div>
+                        <ul class="text-zinc-400 text-sm space-y-3 mb-8">
+                            <li class="flex items-center"><svg class="w-4 h-4 text-neonGreen mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>當月全課程無限暢跳不限堂數</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 text-neonGreen mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>國際大師工作坊 (Workshop) 優先權</li>
+                            <li class="flex items-center"><svg class="w-4 h-4 text-neonGreen mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>免費使用工作室自主練習鏡房</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="w-full py-3 bg-neonGreen text-center text-black font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors">聯絡獲取特權</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 md:px-12 bg-black border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div>
+                <span class="text-neonPurple font-anton uppercase tracking-widest text-sm block mb-2">// VISIT OUR SPACE</span>
+                <h2 class="font-anton text-4xl md:text-6xl text-white uppercase mb-8">聯絡與據點</h2>
+                <p class="text-zinc-400 text-sm mb-8 leading-relaxed">
+                    歡迎來到實體空間現場感受震撼音響與高規格落地鏡房。我們位於城市的核心地帶，交通便利，隨時歡迎前來諮詢。
+                </p>
+                <div class="space-y-4 text-sm text-zinc-300 mb-8 font-light">
+                    <p class="flex items-center"><strong class="w-20 text-neonGreen font-mono font-bold">ADDRESS</strong> 台北市大安區潮流律動大道 101 號 2 樓</p>
+                    <p class="flex items-center"><strong class="w-20 text-neonGreen font-mono font-bold">TEL</strong> (02) 2345-6789</p>
+                    <p class="flex items-center"><strong class="w-20 text-neonGreen font-mono font-bold">HOURS</strong> MON - SUN | 13:00 - 22:30</p>
+                </div>
+                
+                <div class="relative w-full h-64 bg-zinc-900 border border-zinc-800 flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#333_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    <div class="relative z-10 text-center">
+                        <div class="w-3 h-3 bg-neonPurple rounded-full mx-auto animate-ping mb-2"></div>
+                        <span class="text-xs font-mono tracking-widest text-zinc-400">MAP VISUAL EMBEDDED</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-zinc-950 border border-zinc-900 p-8 md:p-10">
+                <h3 class="font-anton text-2xl text-white uppercase mb-2">預約體驗與諮詢</h3>
+                <p class="text-xs text-zinc-500 mb-8">填寫下方資訊，專業顧問將於 24 小時內與您聯絡。</p>
+                
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('感謝您的預約！我們將盡快與您聯絡。');">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-zinc-400 mb-2">姓名 *</label>
+                        <input type="text" required class="w-full bg-zinc-900 border border-zinc-800 px-4 py-3 text-sm text-white focus:outline-none focus:border-neonPurple transition-colors rounded-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-zinc-400 mb-2">聯絡電話 *</label>
+                        <input type="tel" required class="w-full bg-zinc-900 border border-zinc-800 px-4 py-3 text-sm text-white focus:outline-none focus:border-neonGreen transition-colors rounded-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-zinc-400 mb-2">感興趣的舞種</label>
+                        <select class="w-full bg-zinc-900 border border-zinc-800 px-4 py-3 text-sm text-zinc-400 focus:outline-none focus:border-neonPurple transition-colors rounded-none">
+                            <option>Hip-hop (Urban / Popping)</option>
+                            <option>Jazz / Contemporary (Lyrical / Heels)</option>
+                            <option>Latin / Social (Salsa / Bachata)</option>
+                            <option>Breaking</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-neonPurple text-black font-bold uppercase tracking-wider hover:shadow-neon-p transition-all duration-300">
+                        送出預約申請
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-600">
+            <div>&copy; 2026 Urban Kinetic Dance Studio. All Rights Reserved.</div>
+            <div class="flex space-x-6 font-mono">
+        </div>
+    </section>
+
+    <script>
+        // 1. 導覽列滾動動態效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'py-6');
+                navbar.classList.add('bg-brandBg/80', 'backdrop-blur-md', 'py-4', 'border-b', 'border-zinc-900');
+            } else {
+                navbar.classList.remove('bg-brandBg/80', 'backdrop-blur-md', 'py-4', 'border-b', 'border-zinc-900');
+                navbar.classList.add('bg-transparent', 'py-6');
+            }
+        });
+
+        // 2. 行動版選單開關
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. 互動式日程表篩選功能
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const scheduleItems = document.querySelectorAll('.schedule-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-neonPurple', 'text-black');
+                    b.classList.add('border', 'border-zinc-800', 'text-zinc-400', 'hover:border-neonPurple', 'hover:text-white');
+                });
+                btn.classList.add('bg-neonPurple', 'text-black');
+                btn.classList.remove('border', 'border-zinc-800', 'text-zinc-400', 'hover:border-neonPurple', 'hover:text-white');
+
+                const filterValue = btn.getAttribute('data-filter');
+                scheduleItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-type') === filterValue) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
